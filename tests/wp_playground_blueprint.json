@@ -1,0 +1,6 @@
+{"landingPage":"/","preferredVersions":{"php":"8.2","wp":"latest"},
+"steps":[
+{"step":"installPlugin","pluginData":{"resource":"wordpress.org/plugins","slug":"woocommerce"},"options":{"activate":true}},
+{"step":"activatePlugin","pluginPath":"gatelark-signup-check/gatelark-signup-check.php"},
+{"step":"runPHP","code":"<?php $o='';require '/wordpress/wp-load.php';\nupdate_option('gatelark_api_url','http://127.0.0.1:8765');update_option('gatelark_api_key','dev-key-local');update_option('gatelark_mode','enforce');\n$_SERVER['REMOTE_ADDR']='203.0.113.9';\n$_POST['gatelark_t']=microtime(true);$_POST['gatelark_website']='bot';\n$e=apply_filters('woocommerce_registration_errors',new WP_Error(),'bot1','a1b2c3d4e5f6@mailinator.com');\n$o.= 'BOT_ERRORS='.json_encode($e->get_error_codes()).\"\\n\";\n$_POST=['gatelark_t'=>microtime(true)-25];\n$e=apply_filters('woocommerce_registration_errors',new WP_Error(),'sara','sara.lee@example.com');\n$o.= 'HUMAN_ERRORS='.json_encode($e->get_error_codes()).\"\\n\";\nupdate_option('gatelark_api_url','http://127.0.0.1:1');\n$e=apply_filters('woocommerce_registration_errors',new WP_Error(),'x','x@example.com');\n$o.= 'UNREACHABLE_FAILS_OPEN='.json_encode($e->get_error_codes()).\"\\n\";file_put_contents(\"/out/result.txt\",$o);"}
+]}
